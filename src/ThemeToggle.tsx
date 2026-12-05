@@ -3,9 +3,9 @@ import { Moon, Sparkles, Sun } from 'lucide-react'
 import { useTheme } from './themeContext.ts'
 import { THEMES, type ThemeId } from './themes.ts'
 
-const OPTIONS: { id: ThemeId; Icon: typeof Sun }[] = [
-    { id: 'glacier-forest', Icon: Sun },
-    { id: 'aurora', Icon: Moon },
+const OPTIONS: { id: ThemeId; Icon: typeof Sun; tooltip: string }[] = [
+    { id: 'glacier-forest', Icon: Sun, tooltip: 'Daytime' },
+    { id: 'aurora', Icon: Moon, tooltip: 'Nighttime' },
 ]
 
 const segment = 'flex h-full cursor-pointer items-center rounded-lg transition-colors'
@@ -40,7 +40,7 @@ export default function ThemeToggle({ compact = false, animationToggle = true, s
             )}
         >
             <div role="group" aria-label="Theme" className={clsx('flex h-full items-center gap-1', stretch && 'flex-1')}>
-                {OPTIONS.map(({ id, Icon }) => {
+                {OPTIONS.map(({ id, Icon, tooltip }) => {
                     const active = theme === id
                     return (
                         <button
@@ -48,7 +48,7 @@ export default function ThemeToggle({ compact = false, animationToggle = true, s
                             type="button"
                             aria-pressed={active}
                             onClick={() => setTheme(id)}
-                            title={THEMES[id].name}
+                            title={tooltip}
                             className={clsx(
                                 button,
                                 active ? activeSegment : inactiveSegment,
@@ -75,7 +75,7 @@ export default function ThemeToggle({ compact = false, animationToggle = true, s
                         type="button"
                         aria-pressed={animated}
                         onClick={() => setAnimated(!animated)}
-                        title={animated ? 'Animation on' : 'Animation off'}
+                        title="You can turn the animations on and off"
                         className={clsx(button, animated ? activeSegment : inactiveSegment)}
                     >
                         <Sparkles aria-hidden="true" className={clsx('size-4', !animated && 'opacity-60')} />
