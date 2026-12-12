@@ -1,8 +1,12 @@
 node_modules
 dist
 *.local
-.env.local
-.env.*.local
+
+# Environment files: never commit real values (an .env.example with placeholders is allowed)
+.env
+.env.*
+!.env.example
+
 *.log
 .DS_Store
 .idea
